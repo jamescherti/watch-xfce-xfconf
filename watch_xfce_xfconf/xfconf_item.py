@@ -41,7 +41,7 @@ class XfconfItem:
         channel: str,
         property_path: str,
         property_type: str,
-        property_value: str | list,
+        property_value: str | list[tuple[str, str]],
     ):
         """Init the class."""
         self.channel = channel
@@ -51,5 +51,8 @@ class XfconfItem:
 
     def __repr__(self) -> str:
         """Object representation in string format."""
-        result = f"{self.channel}{self.property_path} : {self.property_type} = {self.property_value}"
+        result = (
+            f"{self.channel}{self.property_path} : "
+            f"{self.property_type} = {self.property_value}"
+        )
         return result

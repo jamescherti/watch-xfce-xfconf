@@ -25,6 +25,7 @@
 #
 """This command-line tool will help you configure XFCE 4 programmatically."""
 
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -41,9 +42,9 @@ __license__ = "MIT"
 class Xfconf:
     """Load Xfconf settings."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Load Xfconf settings."""
-        self.xfconf_items = set()
+        self.xfconf_items: set[XfconfItem] = set()
         dir_xfconf = Path("~/.config/xfce4/xfconf/xfce-perchannel-xml").expanduser()
 
         for xml_file in dir_xfconf.glob("*.xml"):
@@ -61,7 +62,7 @@ class Xfconf:
         self.xfconf_items = new_xfce_config.xfconf_items
         return after - before
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[XfconfItem]:
         """Iterate through 'self.items'."""
         yield from self.xfconf_items
 
@@ -76,11 +77,19 @@ class Xfconf:
                 quote_command(item.property_path),
             )
 
-            if item.property_type == "array":
+            if item.property_type == "array" and isinstance(
+                item.property_value, list
+            ):
                 for array_item_type, array_item_value in item.property_value:
-                    cmd = f"{cmd} --type {quote_command(array_item_type)} --set {quote_command(array_item_value)}"
+                    cmd = (
+                        f"{cmd} --type {quote_command(array_item_type)} "
+                        f"--set {quote_command(array_item_value)}"
+                    )
             else:
-                cmd = f"{cmd} --type {quote_command(item.property_type)} --set {quote_command(str(item.property_value))}"
+                cmd = (
+                    f"{cmd} --type {quote_command(item.property_type)} "
+                    f"--set {quote_command(str(item.property_value))}"
+                )
 
             commands.append(cmd)
 
@@ -92,7 +101,7 @@ class Xfconf:
         root: Any = None,
         channel_name: str = "",
         property_path: str = "",
-    ):
+    ) -> None:
         """Parse the Xfconf XML."""
         if root is None:
             tree = ETree.parse(xml_file)
@@ -132,15 +141,18 @@ class Xfconf:
 
             # Modify the variable property_value
             if property_type == "array":
-                property_value = []
+                array_items: list[tuple[str, str]] = []
                 for elem_property_value in elem.getchildren():
                     array_item_type = elem_property_value.attrib.get("type")
                     array_item_value = elem_property_value.attrib.get("value")
+                    if array_item_type is None:
+                        array_item_type = ""
                     if array_item_value is None:
                         array_item_value = ""
-                    property_value.append((array_item_type, array_item_value))
+                    array_items.append((array_item_type, array_item_value))
+                property_value: str | list[tuple[str, str]] = array_items
             else:
-                property_value = elem.attrib.get("value")
+                property_value = elem.attrib.get("value") or ""
 
             self.xfconf_items.add(
                 XfconfItem(

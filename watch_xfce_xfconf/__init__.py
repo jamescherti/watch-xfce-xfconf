@@ -34,7 +34,7 @@ __author__ = "James Cherti"
 __license__ = "MIT"
 
 
-def watch_xfce_xfconf():
+def watch_xfce_xfconf() -> None:
     """Command line interace of 'watch-xfce-xfconf'."""
     print("#!/usr/bin/env sh")
     print(

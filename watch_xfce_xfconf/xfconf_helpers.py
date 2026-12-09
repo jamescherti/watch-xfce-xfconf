@@ -37,14 +37,13 @@ def quote_command(command: str) -> str:
     return "'{}'".format(command.replace("'", "'\\''"))
 
 
-def reload_xfconfd():
+def reload_xfconfd() -> None:
     """Reload the process 'xfconfd'."""
     current_user = pwd.getpwuid(os.getuid()).pw_name
     for proc in psutil.process_iter():
         try:
-            if proc.name() == "xfconfd":
-                if proc.username() == current_user:
-                    # reload the process
-                    os.kill(proc.pid, signal.SIGHUP)
+            if proc.name() == "xfconfd" and proc.username() == current_user:
+                # reload the process
+                os.kill(proc.pid, signal.SIGHUP)
         except psutil.Error:
             pass
