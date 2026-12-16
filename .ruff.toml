@@ -3,7 +3,6 @@ line-length = 88
 
 [lint.per-file-ignores]
 "tests/test_*.py" = [
-  "ANN401",  # typing.Any in the dynamic module loader
   "D101",    # Missing docstring in public class (test classes)
   "D102",    # Missing docstring in public method (test methods)
   "S101",    # Use of assert (idiomatic in tests)
