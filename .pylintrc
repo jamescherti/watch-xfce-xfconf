@@ -39,7 +39,9 @@ reports=no
 score=yes
 
 [BASIC]
-good-names=i,j,k,ex,Run,_,fd,fp,id
+# Identifiers shorter than three characters are forbidden by project
+# convention; only the "_" throwaway remains allowed.
+good-names=Run,_
 
 [DESIGN]
 max-args=9
