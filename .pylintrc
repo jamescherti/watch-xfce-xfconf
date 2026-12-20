@@ -2,7 +2,7 @@
 ignore=CVS,.git,__pycache__,.venv,venv
 persistent=yes
 jobs=0
-py-version=3.10
+py-version=3.11
 load-plugins=
     pylint.extensions.bad_builtin,
     pylint.extensions.code_style,

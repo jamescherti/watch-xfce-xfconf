@@ -1,44 +1,165 @@
-target-version = "py310"
+#
+# Author: James Cherti
+# URL: https://github.com/jamescherti/jc-dotfiles
+#
+# Description:
+# ------------
+# Ruff configuration.
+#
+# License:
+# --------
+#
+# Distributed under terms of the MIT license.
+#
+# Copyright (C) 2004-2026 James Cherti
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+#
+
+# Centralize the cache directory to prevent Ruff from scattering .ruff_cache
+# folders across individual project directories and cluttering the filesystem.
+cache-dir = "~/.cache/ruff"
+
+# Exclude a variety of commonly ignored directories.
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+]
+
+# Same as Black.
 line-length = 88
+indent-width = 4
+
+# Target Python version for lint rules and formatting compatibility.
+target-version = "py311"
+
+[lint]
+# select = [...]  # See the Ruff rules documentation for the full listing.
+select = [
+  "ALL",
+]
+
+ignore = [
+  "EXE001",   # Shebang is present but file is not executable
+  "PLR2004",  # Magic value used in comparison, consider replacing `2` with a constant variable
+  "ERA001",   # Found commented out code
+  "T201",     # print found
+  "PLW2901",  # For loop variable `pattern` overwritten by assignment target
+  "TRY003",   # Avoid specifying long messages outside the exception class
+
+  "PLR0915",  # Pylint rules: Too many statements
+  "PLR0912",  # Pylint rules: Too many branches
+  "PLR0911",  # Too many return statements
+
+  "ISC001",   # Prevent conflicts with the Ruff formatter
+
+  # The following rule may cause conflicts when used with the formatter:
+  # missing-trailing-comma (COM812). To avoid unexpected behavior, Ruff
+  # documentation recommends disabling it when using the formatter.
+  "COM812",
+
+  # EM101 and EM102 forbid inline string or f-string literals in exception
+  # constructors, requiring a separate variable assignment first. This adds
+  # boilerplate for short messages without improving clarity in modern Python.
+  "EM101",
+  "EM102",
+
+  # FIX002, TD002, TD003 (flake8-fixme / flake8-todos): Disable flags for TODO
+  # comments (FIX002), missing author tags (TD002), and missing issue links
+  # (TD003) so development notes do not block local checks or CI.
+  "FIX002",
+  "TD002",
+  "TD003",
+
+  # S603 (subprocess-without-shell-equals-true): Disable. Bandit's S603 rule
+  # can produce false positives on subprocess calls even when passing a list of
+  # arguments without shell=True.
+  "S603",
+
+  # S607 (start-process-with-path): Disable. Requiring full executable paths
+  # (e.g., /usr/bin/git) instead of relying on PATH can reduce portability
+  # across systems, virtualenvs, and containers.
+  "S607",
+
+  # TRY300 (try-consider-else): Disable. Moving return or follow-up statements
+  # into an else block can add nesting and make early returns less direct.
+  "TRY300",
+]
+
+# Allow Ruff to fix all fixable rules when `--fix` is provided.
+fixable = ["ALL"]
+
+unfixable = []
+
+# Match Ruff's default dummy variable regex for underscore-prefixed names.
+dummy-variable-rgx = "^(_+|(_+[\\p{XID_Continue}]*[\\p{XID_Continue}--_]+?))$"
 
 [lint.per-file-ignores]
 "tests/test_*.py" = [
   "S101",    # Use of assert (idiomatic in tests)
 ]
 
-[lint]
-select = [
-  "E",   # pycodestyle errors
-  "W",   # pycodestyle warnings
-  "F",   # pyflakes
-  "I",   # isort
-  "B",   # flake8-bugbear
-  "UP",  # pyupgrade
-  "D",   # pydocstyle
-  "PTH", # flake8-use-pathlib
-  "C4",  # flake8-comprehensions
-  "SIM", # flake8-simplify
-  "RUF", # Ruff-specific rules
-  "PL",  # Pylint rules
-]
-
-ignore = [
-  "PLR0913",  # Too many arguments in function definition
-  "PLR0917",  # PLR0917 Too many positional arguments
-  "PLR2004",  # Magic value used in comparison, consider replacing `X` with a constant variable
-  "ISC001",   # Prevent conflicts with the Ruff formatter
-  "PLW2901",  # For loop variable pattern overwritten by assignment target
-  "PLR0915",  # Too many statements
-  "PLR0912",  # Too many branches
-  "PLR0911",  # Too many return statements
-]
-
-fixable = ["ALL"]
-unfixable = []
-
 [lint.pydocstyle]
+# Enforce PEP 257 docstring conventions.
 convention = "pep257"
 
+[lint.pylint]
+max-args = 10
+max-positional-args = 10
+max-returns = 10
+
+[lint.mccabe]
+max-complexity = 15
+
 [format]
+# Like Black, use double quotes for strings.
 quote-style = "double"
+
+# Like Black, indent with spaces rather than tabs.
 indent-style = "space"
+
+# Like Black, respect magic trailing commas.
+skip-magic-trailing-comma = false
+
+# Like Black, automatically detect the appropriate line ending.
+line-ending = "auto"
