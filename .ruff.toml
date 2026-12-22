@@ -104,15 +104,15 @@ ignore = [
   "EM101",
   "EM102",
 
-  # FIX002, TD002, TD003 (flake8-fixme / flake8-todos): Disable flags for TODO
+  # FIX002, TD002, TD003 (flake8-fixme / flake8-todos): Disable flags for todo
   # comments (FIX002), missing author tags (TD002), and missing issue links
   # (TD003) so development notes do not block local checks or CI.
   "FIX002",
   "TD002",
   "TD003",
 
-  # S603 (subprocess-without-shell-equals-true): Disable. Bandit's S603 rule
-  # can produce false positives on subprocess calls even when passing a list of
+  # S603 (subprocess-without-shell-equals-true): Disable. Bandit's S603 rule can
+  # produce false positives on subprocess calls even when passing a list of
   # arguments without shell=True.
   "S603",
 
