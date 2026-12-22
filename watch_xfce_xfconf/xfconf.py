@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any
 
 # pylint: disable=c-extension-no-member
-from lxml import etree as ETree
+from lxml import etree
 
 from .xfconf_helpers import quote_command, reload_xfconfd
 from .xfconf_item import XfconfError, XfconfItem
@@ -77,9 +77,7 @@ class Xfconf:
                 quote_command(item.property_path),
             )
 
-            if item.property_type == "array" and isinstance(
-                item.property_value, list
-            ):
+            if item.property_type == "array" and isinstance(item.property_value, list):
                 for array_item_type, array_item_value in item.property_value:
                     cmd = (
                         f"{cmd} --type {quote_command(array_item_type)} "
@@ -98,13 +96,13 @@ class Xfconf:
     def _parse_xfconf_perchannel_xml(
         self,
         xml_file: str,
-        root: Any = None,
+        root: Any = None,  # noqa: ANN401
         channel_name: str = "",
         property_path: str = "",
     ) -> None:
         """Parse the Xfconf XML."""
         if root is None:
-            tree = ETree.parse(xml_file)
+            tree = etree.parse(xml_file)
             root = tree.getroot()
 
             channel_name = root.attrib.get("name")
