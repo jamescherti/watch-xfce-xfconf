@@ -57,3 +57,8 @@ generated-members=REQUEST,acl_users,aq_parent
 
 [TYPING]
 runtime-typing=no
+
+[FORMAT]
+
+# Maximum number of characters on a single line.
+max-line-length=88
