@@ -1,5 +1,15 @@
+# Coverage configuration for the top-level feedfetcher script.
+# The vendored api package ships its own tests under api/tests.
+
 [run]
-omit = tests/* */tests/*
+source = .
+branch = True
+omit =
+    tests/*
 
 [report]
 show_missing = True
+skip_covered = False
+exclude_lines =
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
