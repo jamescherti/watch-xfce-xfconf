@@ -87,10 +87,6 @@ ignore = [
   "PLW2901",  # For loop variable `pattern` overwritten by assignment target
   "TRY003",   # Avoid specifying long messages outside the exception class
 
-  "PLR0915",  # Pylint rules: Too many statements
-  "PLR0912",  # Pylint rules: Too many branches
-  "PLR0911",  # Too many return statements
-
   "ISC001",   # Prevent conflicts with the Ruff formatter
 
   # The following rule may cause conflicts when used with the formatter:
